@@ -1,182 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adaptive Workout Rescheduler | aitrainingplan.app</title>
-  <!-- SEO tags -->
-  <meta name="description" content="Core adaptation engine demo for aitrainingplan.app. Keeps endurance athletes on track by adjusting plans around fatigue and missed sessions.">
-  <meta name="keywords" content="workout rescheduler, training adaptation, fitness planner, running app, athlete fatigue recovery">
-  <!-- Google Fonts: Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="logo-area">
-        <span class="logo-dot"></span>
-        <h1 class="logo-text">aitrainingplan<span class="logo-sub">.app</span></h1>
-        <span class="badge badge-pulse">Adaptation Engine Active</span>
-      </div>
-      <div class="header-actions">
-        <button id="btn-reset" class="btn btn-secondary">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/></svg>
-          Reset Demo
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Grid -->
-    <main class="dashboard-grid">
-      
-      <!-- Metrics Section -->
-      <section class="metrics-row card-glass">
-        <div class="metric-card">
-          <p class="metric-label">Adherence Rate <span class="metric-sub">(4-Week Rolling)</span></p>
-          <div class="metric-value-wrapper">
-            <span id="metric-adherence" class="metric-value">--%</span>
-            <span class="metric-trend trend-up">Target: >85%</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="metric-adherence-bar" class="progress-bar-fill" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <div class="metric-card">
-          <p class="metric-label">Post-Skip Retention</p>
-          <div class="metric-value-wrapper">
-            <span class="metric-value text-indigo">92.4%</span>
-            <span class="metric-trend trend-up">+1.8% vs static</span>
-          </div>
-          <p class="metric-desc">Users continuing within 7 days of first skip.</p>
-        </div>
-
-        <div class="metric-card">
-          <p class="metric-label">Total Volume</p>
-          <div class="metric-value-wrapper">
-            <span id="metric-volume" class="metric-value">-- km</span>
-            <span id="metric-original-volume" class="metric-trend text-muted">Original: -- km</span>
-          </div>
-          <p class="metric-desc">Remaining active distance + completed distance.</p>
-        </div>
-      </section>
-
-      <!-- Calendar Container -->
-      <section class="calendar-section">
-        <div class="section-title-bar">
-          <h2>Weekly Training Plan</h2>
-          <span class="text-muted">Interactive Demo Calendar</span>
-        </div>
-        <div id="calendar-grid" class="calendar-grid">
-          <!-- Calendar Day Cards will be dynamically rendered here by JS -->
-        </div>
-      </section>
-
-      <!-- Bottom Panel Split: Scenario Simulator & Logic Details -->
-      <div class="control-panel-split">
-        
-        <!-- Interactive Simulators -->
-        <section class="card-glass simulation-card">
-          <h3>Preset Scenario Simulator</h3>
-          <p class="section-desc">Test the core rules of the adaptation engine using the presets below, or manually toggle day statuses above.</p>
-          
-          <div class="preset-buttons">
-            <button id="preset-scenario-a" class="btn btn-preset">
-              <span class="preset-badge badge-scenario-a">Scenario A</span>
-              <div class="preset-content">
-                <strong>Single Fatigue Skip</strong>
-                <span>Wednesday Interval skipped-tired &rarr; Sat Long Run eases one tier.</span>
-              </div>
-            </button>
-
-            <button id="preset-scenario-b" class="btn btn-preset">
-              <span class="preset-badge badge-scenario-b">Scenario B</span>
-              <div class="preset-content">
-                <strong>Consecutive Fatigue Skips</strong>
-                <span>2 skips-tired &rarr; Extra Rest day inserted & weekly volume cut ~15%.</span>
-              </div>
-            </button>
-
-            <button id="preset-scenario-miss" class="btn btn-preset">
-              <span class="preset-badge badge-scenario-miss">Scenario C</span>
-              <div class="preset-content">
-                <strong>Standard Missed Session</strong>
-                <span>Monday marked missed &rarr; No changes (don't over-react to scheduling gaps).</span>
-              </div>
-            </button>
-          </div>
-        </section>
-
-        <!-- Dynamic Adaptation Explainer -->
-        <section class="card-glass explainer-card">
-          <div class="explainer-header">
-            <h3>Engine Decision & Feedback</h3>
-            <span id="adaptation-status" class="status-indicator">No Adjustments</span>
-          </div>
-          <div id="explainer-content" class="explainer-content empty-state">
-            <div class="empty-icon">💡</div>
-            <p>Select a session or trigger a scenario to view real-time plan adaptation logs and sports-science reasoning.</p>
-          </div>
-        </section>
-
-      </div>
-
-      <!-- Logic Rules Sidebar -->
-      <section class="card-glass rules-card">
-        <h3>Adaptation Engine Logic Rules</h3>
-        <ul class="rules-list">
-          <li>
-            <div class="rule-title"><span class="rule-icon warning">⚠️</span> 1 Missed Session</div>
-            <p class="rule-desc">No changes. Scheduling gaps happen. Don't over-react or stress the athlete.</p>
-          </li>
-          <li>
-            <div class="rule-title"><span class="rule-icon danger">🔥</span> 1 Skipped-Tired Session</div>
-            <p class="rule-desc">Lower intensity of the next hard session (Interval/Long Run) by one tier (to Easy Run).</p>
-          </li>
-          <li>
-            <div class="rule-title"><span class="rule-icon critical">🛑</span> 2 Skipped-Tired Sessions</div>
-            <p class="rule-desc">Insert/convert nearest workout after second skip into an explicit "Recovery — added" Rest day, and cut remaining workout volume by 15%.</p>
-          </li>
-          <li>
-            <div class="rule-title"><span class="rule-icon success">🛡️</span> Golden Rule</div>
-            <p class="rule-desc">Never increase volume or intensity to "compensate" for missed sessions. Compounding stress leads to abandonment.</p>
-          </li>
-        </ul>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-      <p>&copy; 2026 aitrainingplan.app. Built for the Core Adaptation Engine 25-Min Demo.</p>
-    </footer>
-  </div>
-
-  <!-- Detail Popover Modal (For tapping adjusted sessions) -->
-  <div id="reason-modal" class="modal-overlay">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h4 id="modal-title">Session Adaptation Details</h4>
-        <button id="modal-close" class="modal-close-btn">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="adaptation-reason-highlight">
-          <p id="modal-reason-text">Reason message goes here...</p>
-        </div>
-        <div class="modal-science-explainer">
-          <h5>Sports Science Justification</h5>
-          <p id="modal-science-text">Adaptive adjustments prevent physical overreaching and burnout. Reducing intensity or inserting rest in response to fatigue preserves the overall training plan integrity rather than forcing recovery-compromising volume.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- JavaScript -->
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive Workout Rescheduler | aitrainingplan.app</title>
+    <!-- SEO tags -->
+    <meta name="description" content="Core adaptation engine demo for aitrainingplan.app. Keeps endurance athletes on track by adjusting plans around fatigue and missed sessions.">
+    <meta name="keywords" content="workout rescheduler, training adaptation, fitness planner, running app, athlete fatigue recovery">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
